@@ -1,8 +1,5 @@
 package dev.girlboss.minecraftmmcss;
 
-import com.sun.jna.WString;
-import com.sun.jna.platform.win32.WinDef;
-import com.sun.jna.platform.win32.WinNT;
 import dev.girlboss.minecraftmmcss.util.LoggerInterface;
 import net.fabricmc.api.ClientModInitializer;
 
@@ -16,15 +13,14 @@ public class MinecraftMMCSS implements ClientModInitializer {
         LoggerInterface logger = LoggerInterface.getLogger();
 
         try {
-            WinNT.HANDLE handle = Avrt.INSTANCE.AvSetMmThreadCharacteristicsW(new WString("Games"), new WinDef.DWORDByReference(new WinDef.DWORD(0)));
-            if (handle == null) {
-                logger.error("Failed to set thread characteristics");
+            if (!Kernel32.INSTANCE.SetThreadPriority(Kernel32.INSTANCE.GetCurrentThread(), Kernel32.THREAD_PRIORITY_HIGHEST)) {
+                logger.error("Failed to set thread priority");
                 return;
             }
 
-            logger.info("Thread characteristics set successfully");
+            logger.info("Thread priority set successfully");
         } catch (Throwable throwable) {
-            logger.error("Failed to set thread characteristics: ", throwable);
+            logger.error("Failed to set thread priority: ", throwable);
         }
     }
 }
