@@ -10,4 +10,6 @@ public interface Avrt extends Library {
     Avrt INSTANCE = Native.load("Avrt", Avrt.class);
 
     Pointer AvSetMmThreadCharacteristicsW(WString taskName, IntByReference taskIndex);
+
+    boolean AvRevertMmThreadCharacteristics(Pointer handle);
 }
