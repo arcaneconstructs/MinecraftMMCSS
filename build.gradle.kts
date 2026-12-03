@@ -21,7 +21,6 @@ dependencies {
     implementation(libs.fabric.loader)
     
     include(libs.jna)
-    include(libs.jna.platform)
 }
 
 java {
